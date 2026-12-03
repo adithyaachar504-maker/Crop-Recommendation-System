@@ -1,162 +1,144 @@
-# Heart Crop-Recommendation-System
-# Day 1-5 AI/ML Classification 
+# 🌱 Crop Recommendation System Using Machine Learning
 
-Crop Recommendation System 🌱
+## 1. Project Overview
 
-Project Overview
+The Crop Recommendation System is a Machine Learning-based project that recommends the most suitable crop based on soil nutrients and weather conditions.
 
-The Crop Recommendation System is a Machine Learning project that recommends the most suitable crop to grow based on soil nutrients and environmental conditions. It helps farmers choose crops by analyzing soil and weather-related parameters.
+The system analyzes Nitrogen (N), Phosphorus (P), Potassium (K), temperature, humidity, soil pH and rainfall to predict the best crop for cultivation.
 
-Problem Statement
+## 2. Problem Statement
 
-Recommend the best crop to grow based on soil nutrients, pH, rainfall, humidity, and temperature.
+Farmers often face difficulties in selecting suitable crops based on soil and environmental conditions.
 
-Dataset
+This project uses Machine Learning classification algorithms to recommend suitable crops based on the given agricultural data.
 
-- Dataset: Crop Recommendation Dataset
-- Source: Kaggle
+## 3. Dataset
 
-Tools and Technologies
+**Dataset Name:** Crop Recommendation Dataset
 
-- Python
-- Pandas
-- Scikit-learn
-- Random Forest
-- Naive Bayes
-- Streamlit
+**Source:** Kaggle
 
-Project Type
+**Dataset Link:** https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset
 
-- Task: Classification
+### Input Features
 
-Target Variable
+| Feature | Description |
+|---|---|
+| N | Nitrogen |
+| P | Phosphorus |
+| K | Potassium |
+| Temperature | Temperature in Celsius |
+| Humidity | Humidity percentage |
+| ph | Soil pH value |
+| Rainfall | Rainfall in mm |
 
-- Best suitable crop to grow.
+**Target Variable:** `label` (Crop Name)
 
-Features
-
-- Nitrogen (N)
-- Phosphorus (P)
-- Potassium (K)
-- pH
-- Humidity
-- Temperature
-- Rainfall
-
-Data Analysis
-
-- Numerical analysis of the dataset.
-- Analysis of soil nutrients and environmental conditions.
-
-Machine Learning
-
-Machine Learning classification algorithms are used to predict the most suitable crop based on the input parameters.
-
-Algorithms
-
-- Random Forest Classifier
-- Naive Bayes Classifier
-
-User
-
-- Farmers
-
-Expected Outcome
-
-The system recommends the most suitable crop to grow based on the given soil and environmental conditions, helping farmers make better crop selection decisions.
-
-# Day 2 – Data Cleaning and Data Visualization
-
-## Project: Crop Recommendation System 🌱
-
-### 1. Objective
-The main objective of Day 2 was to clean the Crop Recommendation dataset and perform Exploratory Data Analysis (EDA) using Python visualization libraries.
-
-### 2. Dataset Information
-
-- **Dataset Name:** Crop Recommendation Dataset
-- **Source:** Crop Recommendation Dataset
-- **Total Rows:** 2200
-- **Total Columns:** 8
-- **Target Column:** `label`
-- **Target Values:** 22 different crop categories
-- **Problem Type:** Multi-class Classification
-
-### 3. Libraries Used
-
-- Pandas – Data manipulation and cleaning
-- NumPy – Numerical operations
-- Matplotlib – Data visualization
-- Seaborn – Statistical visualization
-
-### 4. Data Cleaning Steps
-
-The following data cleaning operations were performed:
-
-1. Loaded the dataset using Pandas.
-2. Checked the first five and last five rows.
-3. Checked dataset shape and information.
-4. Checked missing values using `isnull().sum()`.
-5. Checked duplicate records using `duplicated().sum()`.
-6. Removed duplicate records if present.
-7. Checked data types using `dtypes`.
-8. Generated statistical summaries using `describe()`.
-9. Checked unique values in the target column.
-10. Checked possible outliers using boxplots.
-
-### 5. Data Visualization
-
-Performed the following visualizations to understand the dataset.
-
-#### A. Overall Feature Distribution – Boxplot
-
-**Observation:**
-- Rainfall shows the highest variation among the features.
-- Nitrogen (N), Phosphorus (P), and Potassium (K) contain some outliers.
-- Temperature and pH show comparatively smaller ranges.
-- Humidity values are mostly distributed between 60 and 90.
-
-**Conclusion:** Soil nutrients and environmental conditions have different distributions, which are useful for crop prediction.
-
-#### B. Nitrogen Distribution by Crop – Boxplot
-
-**Observation:**
-- Cotton has the highest median nitrogen value (approximately 120).
-- Banana and muskmelon also show high nitrogen values.
-- Chickpea has a median nitrogen value of approximately 40.
-- Several crops, including apple, orange, lentil, and blackgram, have lower median nitrogen values.
-
-**Conclusion:** Different crops have different nitrogen requirements, which helps the model recommend suitable crops based on soil conditions.
-
-### 6. Tools and Technologies
+## 4. Technologies Used
 
 - Python
-- Jupyter Notebook
 - Pandas
 - NumPy
 - Matplotlib
 - Seaborn
+- Scikit-learn
+- Jupyter Notebook
+- Streamlit
 
-### 7. Key Learnings
+## 5. Machine Learning Algorithms
 
-- Learned how to clean a dataset using Pandas.
-- Learned how to identify missing and duplicate values.
-- Understood numerical and categorical columns.
-- Learned how to identify outliers using boxplots.
-- Understood how nitrogen levels vary across different crops.
-- Learned how data visualization helps in understanding datasets before Machine Learning.
+The following classification algorithms are used:
 
-### 8. Next Steps
+1. Naive Bayes
+2. Logistic Regression
+3. Linear Support Vector Machine (Linear SVM)
+4. Random Forest Classifier
 
-- Perform further Exploratory Data Analysis (EDA).
-- Encode categorical target values.
-- Split the dataset into training and testing sets.
-- Train Machine Learning models.
-- Evaluate model performance.
+The models are compared using Accuracy, Precision, Recall and F1-score to identify the best-performing model.
 
-### Day 2 Status
+## 6. Project Workflow
 
-**Completed:** Data Cleaning and Initial Data Visualization.
+1. Dataset loading
+2. Exploratory Data Analysis (EDA)
+3. Missing value and duplicate checking
+4. Data visualization
+5. Feature selection
+6. Train-test splitting
+7. Feature scaling
+8. Model training
+9. Model comparison
+10. Classification report
+11. Confusion matrix
+12. Crop prediction
+13. Model saving
 
-**Project Progress:** Explore → Clean → Visualize → Encode → Split → Train → Evaluate.
-****
+## 7. Installation
+
+Install the required Python libraries:
+
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn joblib streamlit
+```
+
+## 8. How to Run the Project
+
+1. Download or clone the project repository.
+2. Place `Crop_recommendation.csv` in the project folder.
+3. Open the Jupyter Notebook.
+4. Run all cells from top to bottom.
+5. Train and compare the classification models.
+6. Generate the crop prediction.
+
+To run the Streamlit application (after creating `app.py`):
+
+```bash
+streamlit run app.py
+```
+
+## 9. Expected Output
+
+The system predicts a suitable crop based on the provided soil and weather conditions.
+
+**Example Input:**
+
+- Nitrogen: 90
+- Phosphorus: 42
+- Potassium: 43
+- Temperature: 20.9
+- Humidity: 82
+- pH: 6.5
+- Rainfall: 202.9
+
+**Output:** Predicted crop name.
+
+## 10. Evaluation Metrics
+
+The classification models are evaluated using:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion Matrix
+
+## 11. Future Enhancements
+
+- Develop a user-friendly Streamlit application.
+- Add Kannada, Hindi and Malayalam language support.
+- Include more agricultural datasets.
+- Provide crop recommendations based on regional conditions.
+- Add fertilizer recommendation functionality.
+
+## 12. Conclusion
+
+The Crop Recommendation System uses Machine Learning classification algorithms to identify suitable crops based on soil nutrients and weather conditions.
+
+This project helps demonstrate how Machine Learning can be applied to agriculture to support data-driven crop selection.
+
+---
+
+**Project Title:** Crop Recommendation System Using Machine Learning
+
+**Domain:** Machine Learning / Agriculture
+
+**Project Type:** Multi-Class Classification
